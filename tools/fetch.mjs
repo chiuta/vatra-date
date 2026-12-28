@@ -1,0 +1,60 @@
+// VATRA — un singur flux de date pentru toate modulele. Apache-2.0 — Alexio.
+// Utilizare: node tools/fetch.mjs <director-ieșire>   (date © OpenStreetMap, ODbL)
+// Iese: <ieșire>/<modul>/<județ>.json și index.json; rând = [lat, lon, id, nume, {etichete}]
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+export const COUNTIES = 'B IF PH CL AG GR DB IL TR BZ AB AR BC BH BN BR BT BV CJ CS CT CV DJ GJ GL HD HR IS MH MM MS NT OT SB SJ SM SV TL TM VL VN VS'.split(' ');
+const UA = 'VATRA/0.1 (+https://github.com/chiuta/vatra-date)';
+const clean = s => String(s || '').replace(/\s+/g, ' ').replace(/[<>]/g, '').trim().slice(0, 80);
+export const query = (m, c) => `[out:json][timeout:180];area["ISO3166-2"="RO-${c}"]->.a;(${m.select.map(s => s + '(area.a);').join('')});out center tags;`;
+export function toList(m, elements) {
+  const seen = new Set(), out = [];
+  for (const e of elements) {
+    const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon, id = e.type?.[0] + e.id;
+    if (lat == null || lon == null || seen.has(id)) continue;
+    seen.add(id);
+    const tags = Object.fromEntries(m.keep.filter(k => e.tags?.[k]).map(k => [k, clean(e.tags[k])]));
+    out.push([+lat.toFixed(6), +lon.toFixed(6), id, clean(e.tags?.name), tags]);
+  }
+  return out;
+}
+const read = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
+export function writeIndex(dir) {
+  const files = {};
+  for (const c of COUNTIES) {
+    const d = read(`${dir}/${c}.json`); if (!d?.p?.length) continue;
+    const la = d.p.map(x => x[0]), lo = d.p.map(x => x[1]);
+    files[c] = { b: [Math.min(...la), Math.min(...lo), Math.max(...la), Math.max(...lo)], n: d.p.length, at: d.at };
+  }
+  // „at” = cel mai vechi județ, ca aplicația să nu pretindă date mai noi decât are
+  const at = Math.min(...Object.values(files).map(f => f.at), Date.now());
+  writeFileSync(`${dir}/index.json`, JSON.stringify({ source: '© OpenStreetMap contributors, ODbL', at, files }));
+  return Object.keys(files).length;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function download(m, c) {
+  const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'User-Agent': UA }, body: new URLSearchParams({ data: query(m, c) }), signal: AbortSignal.timeout(200_000) });
+  if (!r.ok) throw new Error(`Overpass HTTP ${r.status}`);
+  const j = await r.json();
+  if (j.remark) throw new Error(j.remark);
+  return toList(m, j.elements);
+}
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  const out = process.argv[2] || 'data';
+  const end = Date.now() + (Number(process.env.VATRA_BUDGET_MIN) || 20) * 60_000;
+  const mods = readdirSync('modules').filter(f => f.endsWith('.json')).map(f => read('modules/' + f));
+  // cele mai vechi fișiere primele, ca niciun modul să nu rămână în urmă
+  const jobs = mods.flatMap(m => COUNTIES.map(c => ({ m, c, at: read(`${out}/${m.id}/${c}.json`)?.at || 0 }))).sort((a, b) => a.at - b.at);
+  let failures = 0;
+  for (const { m, c, at } of jobs) {
+    if (Date.now() > end || failures >= 5) break;
+    if (Date.now() - at < 20 * 3600_000) continue;
+    mkdirSync(`${out}/${m.id}`, { recursive: true });
+    try {
+      const p = await download(m, c);
+      writeFileSync(`${out}/${m.id}/${c}.json`, JSON.stringify({ at: Date.now(), p }));
+      console.log(`${m.id} ${c}: ${p.length}`); failures = 0; await sleep(5000);
+    } catch (e) { console.error(`${m.id} ${c}: ${e.message}`); failures++; await sleep(30_000); }
+  }
+  for (const m of mods) { mkdirSync(`${out}/${m.id}`, { recursive: true }); console.log(`${m.id}: ${writeIndex(`${out}/${m.id}`)}/${COUNTIES.length} județe`); }
+}

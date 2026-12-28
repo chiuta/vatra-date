@@ -1,0 +1,5 @@
+{
+  "id": "cismeaua",
+  "select": ["nwr[\"amenity\"=\"drinking_water\"][\"access\"!~\"^(private|no)$\"]", "nwr[\"natural\"=\"spring\"][\"drinking_water\"=\"yes\"]", "nwr[\"man_made\"=\"water_tap\"][\"drinking_water\"=\"yes\"]"],
+  "keep": ["opening_hours", "operator", "fee", "wheelchair", "seasonal", "natural"]
+}
