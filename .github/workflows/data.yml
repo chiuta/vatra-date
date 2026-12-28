@@ -1,7 +1,7 @@
 name: Date
 on:
   push: { branches: [main] }
-  schedule: [{ cron: '41 */3 * * *' }]
+  schedule: [{ cron: '41 * * * *' }]
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: data, cancel-in-progress: false }
@@ -12,12 +12,25 @@ jobs:
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: chiuta/vatra-core, ref: 8234ebe1314fba34c3e59f7db3ec7bfd538f3052, path: core }  # vatra-core 0.2.0
       - uses: actions/setup-node@v4
         with: { node-version: latest }
       - run: npm test
       - uses: actions/cache@v4
-        with: { path: data, key: 'data-${{ github.run_id }}', restore-keys: data- }
+        with:
+          path: |
+            data
+            state
+          key: 'data-${{ github.run_id }}'
+          restore-keys: data-
       - run: node tools/fetch.mjs data
+      - name: Adună raportările
+        run: |
+          for f in modules/*.json; do
+            id=$(basename "$f" .json)
+            node core/tools/aggregate.mjs "$f" "state/$id.json" "data/$id/reports.json" "https://chiuta.ro/vatra-date/$id/reports.json" "moderare/$id.json"
+          done
       - uses: actions/upload-pages-artifact@v3
         with: { path: data }
       - id: deploy
