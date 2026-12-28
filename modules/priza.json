@@ -1,0 +1,22 @@
+{
+  "id": "priza",
+  "select": [
+    "nwr[\"amenity\"=\"charging_station\"][\"access\"!~\"^(private|no)$\"][\"motorcar\"!=\"no\"]"
+  ],
+  "keep": [
+    "operator",
+    "opening_hours",
+    "fee",
+    "capacity",
+    "socket:type2",
+    "socket:type2_combo",
+    "socket:chademo",
+    "socket:schuko"
+  ],
+  "tag": "vatra-priza",
+  "reports": [
+    "ok",
+    "busy",
+    "broken"
+  ]
+}

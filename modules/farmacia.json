@@ -1,0 +1,19 @@
+{
+  "id": "farmacia",
+  "select": [
+    "nwr[\"amenity\"=\"pharmacy\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "operator",
+    "opening_hours",
+    "phone",
+    "wheelchair",
+    "dispensing"
+  ],
+  "tag": "vatra-farmacia",
+  "reports": [
+    "ok",
+    "closed",
+    "gone"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "defibrilatorul",
+  "select": [
+    "nwr[\"emergency\"=\"defibrillator\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "defibrillator:location",
+    "indoor",
+    "level",
+    "opening_hours",
+    "access",
+    "operator",
+    "phone"
+  ],
+  "tag": "vatra-defibrilatorul",
+  "reports": [
+    "ok",
+    "missing",
+    "locked"
+  ]
+}
