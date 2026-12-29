@@ -47,14 +47,14 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const jobs = mods.flatMap(m => COUNTIES.map(c => ({ m, c, at: read(`${out}/${m.id}/${c}.json`)?.at || 0 }))).sort((a, b) => a.at - b.at);
   let failures = 0;
   for (const { m, c, at } of jobs) {
-    if (Date.now() > end || failures >= 5) break;
+    if (Date.now() > end || failures >= 10) break;
     if (Date.now() - at < (m.refreshH || 20) * 3600_000) continue;
     mkdirSync(`${out}/${m.id}`, { recursive: true });
     try {
       const p = await download(m, c);
       writeFileSync(`${out}/${m.id}/${c}.json`, JSON.stringify({ at: Date.now(), p }));
       console.log(`${m.id} ${c}: ${p.length}`); failures = 0; await sleep(5000);
-    } catch (e) { console.error(`${m.id} ${c}: ${e.message}`); failures++; await sleep(30_000); }
+    } catch (e) { console.error(`${m.id} ${c}: ${e.message}`); failures++; await sleep(Math.min(failures * 30_000, 180_000)); } // server ocupat: așteaptă tot mai mult
   }
   for (const m of mods) { mkdirSync(`${out}/${m.id}`, { recursive: true }); console.log(`${m.id}: ${writeIndex(`${out}/${m.id}`)}/${COUNTIES.length} județe`); }
 }
