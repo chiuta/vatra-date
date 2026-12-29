@@ -26,6 +26,7 @@ jobs:
           restore-keys: data-
       - run: node tools/fetch.mjs data
       - run: node tools/primarii.mjs data/primarul/uat
+      - run: node tools/poze.mjs data/ieri
       - name: Adună raportările
         run: |
           for f in modules/*.json; do
