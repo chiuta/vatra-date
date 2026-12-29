@@ -26,7 +26,9 @@ async function api(params, tries = 0) {
   const r = await fetch('https://commons.wikimedia.org/w/api.php?format=json&' + new URLSearchParams(params), { headers: { 'User-Agent': 'VATRA/0.1 (+https://github.com/chiuta/vatra-date; alexio@trom.tf)' }, signal: AbortSignal.timeout(60_000) });
   if (r.status === 429 && tries < 5) { await sleep(20_000 * (tries + 1)); return api(params, tries + 1); }
   if (!r.ok) throw new Error('Commons HTTP ' + r.status);
-  const j = await r.json(); if (j.error) throw new Error(j.error.info); return j;
+  const j = await r.json();
+  if (j.error && /busy/i.test(j.error.info) && tries < 4) { await sleep(30_000 * (tries + 1)); return api(params, tries + 1); }
+  if (j.error) throw new Error(j.error.info); return j;
 }
 async function county(points) {
   const at = new Map();
@@ -46,7 +48,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   let failures = 0;
   mkdirSync(out, { recursive: true });
   for (const [c, points] of Object.entries(CITIES)) {
-    if (Date.now() > end || failures >= 3) break;
+    if (Date.now() > end || failures >= 6) break;
     const old = read(`${out}/${c}.json`);
     if (old && Date.now() - old.at < 30 * 86400_000) continue;
     try { const p = await county(points); writeFileSync(`${out}/${c}.json`, JSON.stringify({ at: Date.now(), p })); console.log(`::notice::ieri ${c}: ${p.length}`); failures = 0; }
