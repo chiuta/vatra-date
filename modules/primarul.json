@@ -1,0 +1,21 @@
+{
+  "id": "primarul",
+  "select": [
+    "nwr[\"amenity\"=\"townhall\"]"
+  ],
+  "keep": [
+    "email",
+    "contact:email",
+    "phone",
+    "contact:phone",
+    "website",
+    "contact:website",
+    "opening_hours"
+  ],
+  "tag": "vatra-primarul",
+  "reports": [
+    "ok",
+    "wrong",
+    "missing"
+  ]
+}
