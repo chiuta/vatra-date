@@ -49,8 +49,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     if (Date.now() > end || failures >= 3) break;
     const old = read(`${out}/${c}.json`);
     if (old && Date.now() - old.at < 30 * 86400_000) continue;
-    try { const p = await county(points); writeFileSync(`${out}/${c}.json`, JSON.stringify({ at: Date.now(), p })); console.log(`ieri ${c}: ${p.length}`); failures = 0; }
-    catch (e) { console.error(`ieri ${c}: ${e.message}`); failures++; await sleep(30_000); }
+    try { const p = await county(points); writeFileSync(`${out}/${c}.json`, JSON.stringify({ at: Date.now(), p })); console.log(`::notice::ieri ${c}: ${p.length}`); failures = 0; }
+    catch (e) { console.log(`::warning::ieri ${c}: ${e.message}`); failures++; await sleep(30_000); }
   }
   const files = {};
   for (const c of Object.keys(CITIES)) {
