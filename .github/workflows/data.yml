@@ -25,6 +25,7 @@ jobs:
           key: 'data-${{ github.run_id }}'
           restore-keys: data-
       - run: node tools/fetch.mjs data
+        env: { VATRA_BUDGET_MIN: 40 }
       - run: node tools/primarii.mjs data/primarul/uat
       - run: node tools/poze.mjs data/ieri
       - name: Adună raportările
