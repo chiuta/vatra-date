@@ -1,0 +1,23 @@
+{
+  "id": "scutul",
+  "select": [
+    "nwr[\"emergency\"=\"assembly_point\"]",
+    "nwr[\"amenity\"=\"hospital\"][\"emergency\"!=\"no\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"fire_station\"]",
+    "nwr[\"military\"=\"bunker\"][\"bunker_type\"=\"bomb_shelter\"]"
+  ],
+  "keep": [
+    "emergency",
+    "amenity",
+    "bunker_type",
+    "opening_hours",
+    "phone",
+    "operator"
+  ],
+  "tag": "vatra-scutul",
+  "reports": [
+    "ok",
+    "blocked",
+    "missing"
+  ]
+}

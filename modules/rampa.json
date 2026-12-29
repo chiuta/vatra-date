@@ -1,0 +1,22 @@
+{
+  "id": "rampa",
+  "select": [
+    "nwr[\"wheelchair\"~\"^(yes|limited|no)$\"][\"name\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"parking_space\"][\"parking_space\"=\"disabled\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"toilets:wheelchair\"=\"yes\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "wheelchair",
+    "wheelchair:description",
+    "toilets:wheelchair",
+    "parking_space",
+    "opening_hours",
+    "phone"
+  ],
+  "tag": "vatra-rampa",
+  "reports": [
+    "ok",
+    "blocked",
+    "no"
+  ]
+}
