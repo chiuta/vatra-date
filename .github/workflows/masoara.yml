@@ -1,0 +1,11 @@
+name: Masuratoare
+on: { push: { branches: [masuratoare] } }
+permissions: { contents: read }
+jobs:
+  m:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: latest }
+      - run: node masoara.mjs
