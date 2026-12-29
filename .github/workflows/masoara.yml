@@ -1,4 +1,4 @@
-name: Masuratoare
+name: Masoara
 on: { push: { branches: [masuratoare] } }
 permissions: { contents: read }
 jobs:

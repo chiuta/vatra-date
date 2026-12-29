@@ -1,0 +1,22 @@
+{
+  "id": "spitalul",
+  "select": [
+    "nwr[\"amenity\"~\"^(hospital|clinic)$\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "amenity",
+    "emergency",
+    "operator",
+    "opening_hours",
+    "phone",
+    "website",
+    "wheelchair"
+  ],
+  "tag": "vatra-spitalul",
+  "reports": [
+    "ok",
+    "closed",
+    "gone"
+  ],
+  "days": 7
+}

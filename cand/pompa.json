@@ -1,0 +1,24 @@
+{
+  "id": "pompa",
+  "select": [
+    "nwr[\"amenity\"=\"fuel\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "brand",
+    "operator",
+    "fuel:lpg",
+    "fuel:diesel",
+    "fuel:octane_95",
+    "compressed_air",
+    "toilets",
+    "opening_hours",
+    "phone"
+  ],
+  "tag": "vatra-pompa",
+  "reports": [
+    "ok",
+    "closed",
+    "gone"
+  ],
+  "days": 7
+}

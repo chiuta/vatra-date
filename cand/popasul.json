@@ -1,0 +1,26 @@
+{
+  "id": "popasul",
+  "select": [
+    "nwr[\"tourism\"~\"^(camp_site|caravan_site)$\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "tourism",
+    "tents",
+    "caravans",
+    "drinking_water",
+    "toilets",
+    "shower",
+    "power_supply",
+    "fee",
+    "opening_hours",
+    "phone",
+    "website"
+  ],
+  "tag": "vatra-popasul",
+  "reports": [
+    "ok",
+    "full",
+    "closed"
+  ],
+  "days": 7
+}

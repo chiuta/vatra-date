@@ -1,0 +1,23 @@
+{
+  "id": "bancomatul",
+  "select": [
+    "nwr[\"amenity\"=\"atm\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"bank\"][\"atm\"=\"yes\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "amenity",
+    "brand",
+    "operator",
+    "cash_in",
+    "currency:EUR",
+    "opening_hours",
+    "wheelchair"
+  ],
+  "tag": "vatra-bancomatul",
+  "reports": [
+    "ok",
+    "nocash",
+    "broken"
+  ],
+  "days": 7
+}

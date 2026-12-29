@@ -1,0 +1,24 @@
+{
+  "id": "bustul",
+  "select": [
+    "nwr[\"historic\"~\"^(memorial|monument)$\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"tourism\"=\"artwork\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "historic",
+    "tourism",
+    "memorial",
+    "artwork_type",
+    "artist_name",
+    "start_date",
+    "inscription",
+    "material"
+  ],
+  "tag": "vatra-bustul",
+  "reports": [
+    "ok",
+    "damaged",
+    "missing"
+  ],
+  "days": 7
+}

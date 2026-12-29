@@ -1,0 +1,24 @@
+{
+  "id": "semnul",
+  "select": [
+    "nwr[\"traffic_signals:sound\"~\"^(yes|walk|locate)$\"]",
+    "nwr[\"highway\"~\"^(crossing|traffic_signals)$\"][\"tactile_paving\"=\"yes\"]",
+    "nwr[\"public_transport\"=\"platform\"][\"tactile_paving\"=\"yes\"]",
+    "nwr[\"highway\"=\"elevator\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "traffic_signals:sound",
+    "tactile_paving",
+    "highway",
+    "wheelchair",
+    "operator",
+    "public_transport"
+  ],
+  "tag": "vatra-semnul",
+  "reports": [
+    "ok",
+    "broken",
+    "blocked"
+  ],
+  "days": 7
+}

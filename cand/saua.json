@@ -1,0 +1,29 @@
+{
+  "id": "saua",
+  "select": [
+    "nwr[\"amenity\"=\"bicycle_parking\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"bicycle_repair_station\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"bicycle_rental\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"shop\"=\"bicycle\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "amenity",
+    "shop",
+    "bicycle_parking",
+    "capacity",
+    "covered",
+    "fee",
+    "service:bicycle:repair",
+    "service:bicycle:pump",
+    "opening_hours",
+    "phone",
+    "operator"
+  ],
+  "tag": "vatra-saua",
+  "reports": [
+    "ok",
+    "broken",
+    "gone"
+  ],
+  "days": 7
+}

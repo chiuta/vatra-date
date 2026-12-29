@@ -1,0 +1,21 @@
+{
+  "id": "zidul",
+  "select": [
+    "nwr[\"ref:RO:lmi\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"heritage:operator\"=\"lmi\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "ref:RO:lmi",
+    "start_date",
+    "architect",
+    "opening_hours",
+    "website"
+  ],
+  "tag": "vatra-zidul",
+  "reports": [
+    "ok",
+    "damaged",
+    "danger"
+  ],
+  "days": 7
+}

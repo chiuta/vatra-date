@@ -1,0 +1,23 @@
+{
+  "id": "leaganul",
+  "select": [
+    "nwr[\"leisure\"=\"playground\"][\"access\"!~\"^(private|no|customers)$\"]"
+  ],
+  "keep": [
+    "surface",
+    "min_age",
+    "max_age",
+    "fenced",
+    "lit",
+    "wheelchair",
+    "opening_hours",
+    "operator"
+  ],
+  "tag": "vatra-leaganul",
+  "reports": [
+    "ok",
+    "broken",
+    "closed"
+  ],
+  "days": 7
+}

@@ -1,0 +1,22 @@
+{
+  "id": "piata",
+  "select": [
+    "nwr[\"amenity\"=\"marketplace\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "opening_hours",
+    "operator",
+    "covered",
+    "organic",
+    "phone",
+    "website",
+    "wheelchair"
+  ],
+  "tag": "vatra-piata",
+  "reports": [
+    "ok",
+    "closed",
+    "gone"
+  ],
+  "days": 7
+}

@@ -1,0 +1,22 @@
+{
+  "id": "raftul",
+  "select": [
+    "nwr[\"amenity\"=\"library\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"public_bookcase\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "amenity",
+    "opening_hours",
+    "operator",
+    "wheelchair",
+    "phone",
+    "website"
+  ],
+  "tag": "vatra-raftul",
+  "reports": [
+    "ok",
+    "empty",
+    "missing"
+  ],
+  "days": 7
+}

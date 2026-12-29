@@ -1,0 +1,26 @@
+{
+  "id": "wifi",
+  "select": [
+    "nwr[\"internet_access\"~\"^(wlan|yes)$\"][\"internet_access:fee\"=\"no\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"library\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"coworking_space\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"office\"=\"coworking\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "internet_access",
+    "internet_access:fee",
+    "internet_access:ssid",
+    "amenity",
+    "wheelchair",
+    "opening_hours",
+    "phone",
+    "office"
+  ],
+  "tag": "vatra-wifi",
+  "reports": [
+    "ok",
+    "broken",
+    "closed"
+  ],
+  "days": 7
+}
