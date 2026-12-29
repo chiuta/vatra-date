@@ -25,6 +25,7 @@ jobs:
           key: 'data-${{ github.run_id }}'
           restore-keys: data-
       - run: node tools/fetch.mjs data
+      - run: node tools/primarii.mjs data/primarul/uat
       - name: Adună raportările
         run: |
           for f in modules/*.json; do
