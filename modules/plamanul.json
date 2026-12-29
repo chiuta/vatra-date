@@ -1,0 +1,25 @@
+{
+  "id": "plamanul",
+  "select": [
+    "nwr[\"leisure\"=\"park\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"natural\"=\"tree\"][\"denotation\"=\"natural_monument\"]",
+    "nwr[\"natural\"=\"tree\"][\"monument\"=\"yes\"]"
+  ],
+  "keep": [
+    "leisure",
+    "denotation",
+    "species",
+    "circumference",
+    "start_date",
+    "wheelchair",
+    "opening_hours",
+    "natural"
+  ],
+  "tag": "vatra-plamanul",
+  "reports": [
+    "ok",
+    "damaged",
+    "closed"
+  ],
+  "refreshH": 72
+}

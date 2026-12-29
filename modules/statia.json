@@ -1,0 +1,28 @@
+{
+  "id": "statia",
+  "select": [
+    "nwr[\"highway\"=\"bus_stop\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"railway\"=\"tram_stop\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"bus_station\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"railway\"=\"station\"][\"station\"=\"subway\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "highway",
+    "railway",
+    "amenity",
+    "route_ref",
+    "shelter",
+    "bench",
+    "tactile_paving",
+    "wheelchair",
+    "operator",
+    "station"
+  ],
+  "tag": "vatra-statia",
+  "reports": [
+    "ok",
+    "closed",
+    "gone"
+  ],
+  "refreshH": 72
+}

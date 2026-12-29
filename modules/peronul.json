@@ -1,0 +1,21 @@
+{
+  "id": "peronul",
+  "select": [
+    "nwr[\"railway\"~\"^(station|halt)$\"][\"station\"!~\"^(subway|miniature|funicular)$\"][\"usage\"!=\"tourism\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "railway",
+    "wheelchair",
+    "toilets",
+    "operator",
+    "opening_hours",
+    "phone"
+  ],
+  "tag": "vatra-peronul",
+  "reports": [
+    "ok",
+    "closed",
+    "damaged"
+  ],
+  "refreshH": 72
+}

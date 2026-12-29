@@ -1,0 +1,24 @@
+{
+  "id": "posta",
+  "select": [
+    "nwr[\"amenity\"=\"post_office\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"post_box\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"parcel_locker\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "amenity",
+    "brand",
+    "operator",
+    "opening_hours",
+    "collection_times",
+    "phone",
+    "wheelchair"
+  ],
+  "tag": "vatra-posta",
+  "reports": [
+    "ok",
+    "closed",
+    "gone"
+  ],
+  "refreshH": 72
+}

@@ -48,7 +48,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   let failures = 0;
   for (const { m, c, at } of jobs) {
     if (Date.now() > end || failures >= 5) break;
-    if (Date.now() - at < 20 * 3600_000) continue;
+    if (Date.now() - at < (m.refreshH || 20) * 3600_000) continue;
     mkdirSync(`${out}/${m.id}`, { recursive: true });
     try {
       const p = await download(m, c);

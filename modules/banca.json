@@ -1,0 +1,20 @@
+{
+  "id": "banca",
+  "select": [
+    "nwr[\"amenity\"=\"bench\"][\"backrest\"=\"yes\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "backrest",
+    "armrest",
+    "covered",
+    "material",
+    "seats"
+  ],
+  "tag": "vatra-banca",
+  "reports": [
+    "ok",
+    "broken",
+    "gone"
+  ],
+  "refreshH": 72
+}

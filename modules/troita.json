@@ -1,0 +1,26 @@
+{
+  "id": "troita",
+  "select": [
+    "nwr[\"historic\"~\"^(wayside_cross|wayside_shrine)$\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"place_of_worship\"][\"building:material\"=\"wood\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"place_of_worship\"][\"ref:RO:lmi\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"place_of_worship\"][\"heritage\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"place_of_worship\"][\"historic\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "historic",
+    "building:material",
+    "material",
+    "denomination",
+    "start_date",
+    "ref:RO:lmi",
+    "opening_hours"
+  ],
+  "tag": "vatra-troita",
+  "reports": [
+    "ok",
+    "damaged",
+    "missing"
+  ],
+  "refreshH": 72
+}

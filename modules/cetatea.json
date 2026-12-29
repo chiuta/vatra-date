@@ -1,0 +1,25 @@
+{
+  "id": "cetatea",
+  "select": [
+    "nwr[\"historic\"~\"^(castle|fort)$\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"historic\"~\"^(archaeological_site|ruins)$\"][\"name\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "historic",
+    "castle_type",
+    "site_type",
+    "start_date",
+    "ref:RO:lmi",
+    "opening_hours",
+    "fee",
+    "phone",
+    "website"
+  ],
+  "tag": "vatra-cetatea",
+  "reports": [
+    "ok",
+    "closed",
+    "danger"
+  ],
+  "refreshH": 72
+}

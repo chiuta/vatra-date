@@ -1,0 +1,20 @@
+{
+  "id": "trecerea",
+  "select": [
+    "node[\"highway\"=\"crossing\"][\"crossing\"~\"^(uncontrolled|marked|unmarked|zebra)$\"][\"crossing:signals\"!=\"yes\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "crossing",
+    "crossing:markings",
+    "crossing:island",
+    "tactile_paving",
+    "lit"
+  ],
+  "tag": "vatra-trecerea",
+  "reports": [
+    "ok",
+    "faded",
+    "blocked"
+  ],
+  "refreshH": 72
+}

@@ -1,0 +1,22 @@
+{
+  "id": "catelul",
+  "select": [
+    "nwr[\"leisure\"=\"dog_park\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"amenity\"=\"veterinary\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "leisure",
+    "amenity",
+    "fenced",
+    "emergency",
+    "opening_hours",
+    "phone"
+  ],
+  "tag": "vatra-catelul",
+  "reports": [
+    "ok",
+    "closed",
+    "gone"
+  ],
+  "refreshH": 72
+}

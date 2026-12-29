@@ -1,0 +1,23 @@
+{
+  "id": "ghiseul",
+  "select": [
+    "nwr[\"amenity\"~\"^(townhall|courthouse)$\"][\"access\"!~\"^(private|no)$\"]",
+    "nwr[\"office\"=\"government\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "amenity",
+    "government",
+    "operator",
+    "opening_hours",
+    "phone",
+    "website",
+    "wheelchair"
+  ],
+  "tag": "vatra-ghiseul",
+  "reports": [
+    "ok",
+    "queue",
+    "closed"
+  ],
+  "refreshH": 72
+}

@@ -1,0 +1,27 @@
+{
+  "id": "tomberonul",
+  "select": [
+    "nwr[\"amenity\"=\"recycling\"][\"access\"!~\"^(private|no)$\"]"
+  ],
+  "keep": [
+    "recycling_type",
+    "recycling:paper",
+    "recycling:plastic",
+    "recycling:plastic_bottles",
+    "recycling:glass_bottles",
+    "recycling:glass",
+    "recycling:cans",
+    "recycling:clothes",
+    "recycling:batteries",
+    "recycling:small_appliances",
+    "opening_hours",
+    "operator"
+  ],
+  "tag": "vatra-tomberonul",
+  "reports": [
+    "ok",
+    "full",
+    "gone"
+  ],
+  "refreshH": 72
+}
