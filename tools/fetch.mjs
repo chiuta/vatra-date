@@ -11,7 +11,7 @@ export function toList(m, elements) {
   const seen = new Set(), out = [];
   for (const e of elements) {
     const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon, id = e.type?.[0] + e.id;
-    if (lat == null || lon == null || seen.has(id)) continue;
+    if (lat == null || lon == null || seen.has(id) || e.tags?.route || e.tags?.route_master) continue; // rutele nu sunt locuri
     seen.add(id);
     const tags = Object.fromEntries(m.keep.filter(k => e.tags?.[k]).map(k => [k, clean(e.tags[k])]));
     out.push([+lat.toFixed(6), +lon.toFixed(6), id, clean(e.tags?.name), tags]);
