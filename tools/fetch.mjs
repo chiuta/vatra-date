@@ -42,7 +42,7 @@ async function download(m, c) {
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const out = process.argv[2] || 'data';
   const end = Date.now() + (Number(process.env.VATRA_BUDGET_MIN) || 20) * 60_000;
-  const mods = readdirSync('modules').filter(f => f.endsWith('.json')).map(f => read('modules/' + f));
+  const mods = readdirSync('modules').filter(f => f.endsWith('.json')).map(f => read('modules/' + f)).filter(m => m.select); // fără „select” = altă sursă decât Overpass
   // cele mai vechi fișiere primele, ca niciun modul să nu rămână în urmă
   const jobs = mods.flatMap(m => COUNTIES.map(c => ({ m, c, at: read(`${out}/${m.id}/${c}.json`)?.at || 0 }))).sort((a, b) => a.at - b.at);
   let failures = 0;
