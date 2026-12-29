@@ -32,29 +32,42 @@ export function writeIndex(dir) {
   return Object.keys(files).length;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function download(m, c) {
-  const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'User-Agent': UA }, body: new URLSearchParams({ data: query(m, c) }), signal: AbortSignal.timeout(200_000) });
+// o singură cerere pe modul: serverul parcurge județele și anunță fiecare județ înaintea punctelor lui
+export const countryQuery = m => `[out:json][timeout:900][maxsize:536870912];area["ISO3166-2"~"^RO-"];foreach->.a(.a out tags;(${m.select.map(s => s + '(area.a);').join('')});out center tags;);`;
+export function splitCounties(m, elements) {
+  const by = {};
+  let c = null;
+  for (const e of elements) {
+    if (e.type === 'area') { c = e.tags?.['ISO3166-2']?.slice(3); by[c] = []; }
+    else if (c) by[c].push(e);
+  }
+  const missing = COUNTIES.filter(k => !by[k]);
+  if (missing.length) throw new Error(`răspuns incomplet, lipsesc: ${missing.join(' ')}`);
+  return Object.fromEntries(COUNTIES.map(k => [k, toList(m, by[k])]));
+}
+async function download(m) {
+  const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'User-Agent': UA }, body: new URLSearchParams({ data: countryQuery(m) }), signal: AbortSignal.timeout(960_000) });
   if (!r.ok) throw new Error(`Overpass HTTP ${r.status}`);
   const j = await r.json();
   if (j.remark) throw new Error(j.remark);
-  return toList(m, j.elements);
+  return splitCounties(m, j.elements);
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const out = process.argv[2] || 'data';
   const end = Date.now() + (Number(process.env.VATRA_BUDGET_MIN) || 20) * 60_000;
   const mods = readdirSync('modules').filter(f => f.endsWith('.json')).map(f => read('modules/' + f)).filter(m => m.select); // fără „select” = altă sursă decât Overpass
-  // cele mai vechi fișiere primele, ca niciun modul să nu rămână în urmă
-  const jobs = mods.flatMap(m => COUNTIES.map(c => ({ m, c, at: read(`${out}/${m.id}/${c}.json`)?.at || 0 }))).sort((a, b) => a.at - b.at);
+  // cel mai vechi modul primul (un județ lipsă = vechime maximă)
+  const jobs = mods.map(m => ({ m, at: Math.min(...COUNTIES.map(c => read(`${out}/${m.id}/${c}.json`)?.at || 0)) })).sort((a, b) => a.at - b.at);
   let failures = 0;
-  for (const { m, c, at } of jobs) {
-    if (Date.now() > end || failures >= 10) break;
+  for (const { m, at } of jobs) {
+    if (Date.now() > end || failures >= 5) break;
     if (Date.now() - at < (m.refreshH || 20) * 3600_000) continue;
     mkdirSync(`${out}/${m.id}`, { recursive: true });
     try {
-      const p = await download(m, c);
-      writeFileSync(`${out}/${m.id}/${c}.json`, JSON.stringify({ at: Date.now(), p }));
-      console.log(`${m.id} ${c}: ${p.length}`); failures = 0; await sleep(5000);
-    } catch (e) { console.error(`${m.id} ${c}: ${e.message}`); failures++; await sleep(Math.min(failures * 30_000, 180_000)); } // server ocupat: așteaptă tot mai mult
+      const all = await download(m);
+      for (const c of COUNTIES) writeFileSync(`${out}/${m.id}/${c}.json`, JSON.stringify({ at: Date.now(), p: all[c] }));
+      console.log(`${m.id}: ${COUNTIES.reduce((n, c) => n + all[c].length, 0)} puncte`); failures = 0; await sleep(30_000);
+    } catch (e) { console.error(`${m.id}: ${e.message} ${e.cause?.code || ''}`); failures++; await sleep(failures * 60_000); } // server ocupat: așteaptă tot mai mult
   }
   for (const m of mods) { mkdirSync(`${out}/${m.id}`, { recursive: true }); console.log(`${m.id}: ${writeIndex(`${out}/${m.id}`)}/${COUNTIES.length} județe`); }
 }
